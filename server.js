@@ -18,6 +18,12 @@ app.get("/", (req, res) => {
   res.send("This is the dealership application");
 });
 
+// 505 Error Example
+// app.get("/test-error", (req, res, next) => {
+//   const err = new Error("Error Found");
+//   next(err)
+// });
+
 // 404 handler
 app.use((req, res, next) => {
   const err = new Error("Page Not Found");
@@ -25,7 +31,6 @@ app.use((req, res, next) => {
   next(err);
 });
 
-// Global error handler
 // Global error handler
 app.use((err, req, res, next) => {
   if (res.headersSent || res.finished) {
