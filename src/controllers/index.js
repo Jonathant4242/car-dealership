@@ -5,3 +5,7 @@ const homePage = (req, res) => {
 };
 
 export { homePage };
+
+export const vehiclesPage = (req, res) => {
+  res.render('vehicles', { title: 'Vehicles' });
+};
